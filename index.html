@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="pageTitle">Loading...</title>
+  <link rel="stylesheet" href="./theme.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Hero Section -->
+    <header class="hero">
+      <h1 id="brandName"></h1>
+      <div class="tagline" id="brandTagline"></div>
+      <div class="area-badge" id="serviceAreas"></div>
+    </header>
+
+    <!-- Dynamic Special Offer Banner (Auto-hides if enabled: false) -->
+    <section class="offer-box" id="offerSection" style="display:none;">
+      <div class="offer-bonus" id="offerBonus"></div>
+      <h2 id="offerTitle"></h2>
+      <p id="offerDetails"></p>
+      <div class="offer-valid" id="offerValid"></div>
+    </section>
+
+    <!-- Dynamic Rate / Menu / Service List -->
+    <section class="card" id="rateSection">
+      <h3 class="section-title" id="rateSectionHeading">Rate List</h3>
+      <div id="rateListContainer"></div>
+    </section>
+
+    <!-- Universal Order / Booking Form -->
+    <section class="card" id="bookingSection">
+      <h3 class="section-title" id="bookingSectionHeading">Book / Order Now</h3>
+
+      <div class="form-group">
+        <label id="itemSelectLabel">Select Items / Services:</label>
+        <div class="checkbox-list" id="serviceCheckboxes"></div>
+      </div>
+
+      <div class="summary-bar">
+        <span id="totalLabel">Estimated Total:</span>
+        <span id="totalAmountDisplay">₹0</span>
+      </div>
+
+      <!-- Compulsory Advance Box (Driven by config threshold & percentages) -->
+      <div class="advance-box" id="advanceBox">
+        <div class="adv-header" id="advHeader">⚠️ Advance Payment Required</div>
+        <div class="adv-note" id="advRuleNote"></div>
+
+        <label id="advPercentLabel">Advance Percentage Chunein:</label>
+        <div class="percent-pills" id="percentPillsContainer"></div>
+
+        <div class="qr-area">
+          <div class="adv-payable">Payable Advance: <span id="advancePayableText">₹0</span></div>
+          <img id="upiQrImage" src="" alt="UPI QR Code" />
+          <div class="upi-id-row">UPI ID: <strong id="upiIdText"></strong></div>
+          <a id="upiDeepLink" href="#" class="upi-pay-link">📲 Mobile UPI App Se Pay Karein</a>
+        </div>
+
+        <div class="form-group" style="margin-bottom:8px;">
+          <label>Payment UTR / Transaction ID (6-12 digits)*:</label>
+          <input type="text" id="utrInput" placeholder="Jaise: 432981234567" oninput="validateForm()" />
+        </div>
+
+        <label class="confirm-chk">
+          <input type="checkbox" id="paidConfirmChk" onchange="validateForm()" />
+          <span id="paidConfirmText">Maine advance payment kar diya hai aur screenshot WhatsApp par bhejunga/bhejungi.</span>
+        </label>
+      </div>
+
+      <div class="form-group">
+        <label>Aapka Naam*:</label>
+        <input type="text" id="custName" placeholder="Apna naam likhein" oninput="validateForm()" />
+      </div>
+
+      <div class="form-group">
+        <label>Mobile / WhatsApp Number*:</label>
+        <input type="tel" id="custPhone" placeholder="10-digit mobile number" oninput="validateForm()" />
+      </div>
+
+      <div class="form-group" id="dateTimeGroup">
+        <label id="dateTimeLabel">Preferred Date & Time*:</label>
+        <input type="datetime-local" id="custDateTime" onchange="validateForm()" />
+      </div>
+
+      <div class="form-group" id="addressGroup">
+        <label id="addressLabel">Address / Location*:</label>
+        <textarea id="custAddress" rows="2" placeholder="Poora pata / landmark likhein" oninput="validateForm()"></textarea>
+      </div>
+
+      <button type="button" id="whatsappBtn" class="btn-whatsapp" disabled onclick="sendToWhatsApp()">
+        ✅ Confirm on WhatsApp
+      </button>
+    </section>
+
+    <!-- Dynamic Photo Gallery (Auto-hides if enabled: false) -->
+    <section class="card" id="gallerySection" style="display:none;">
+      <h3 class="section-title" id="galleryHeading">📸 Gallery</h3>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+
+    <footer class="footer" id="footerText"></footer>
+  </div>
+
+  <script>
+    let CONFIG = {};
+    let selectedPercent = 30;
+    let currentTotal = 0;
+    let currentAdvance = 0;
+
+    async function initSite() {
+      const res = await fetch('./client_config.json');
+      CONFIG = await res.json();
+
+      // Page & Brand Info
+      document.getElementById('pageTitle').textContent = CONFIG.brand_name;
+      document.getElementById('brandName').textContent = CONFIG.brand_name;
+      document.getElementById('brandTagline').textContent = CONFIG.tagline || "";
+      
+      const areaEl = document.getElementById('serviceAreas');
+      if (CONFIG.service_areas) {
+        areaEl.textContent = "📍 " + CONFIG.service_areas;
+      } else {
+        areaEl.style.display = "none";
+      }
+
+      // Dynamic Labels (Changes per industry: Parlor / Sweet Shop / Clinic)
+      const ui = CONFIG.ui_labels || {};
+      document.getElementById('rateSectionHeading').textContent = ui.rate_heading || "Service & Rate List";
+      document.getElementById('bookingSectionHeading').textContent = ui.booking_heading || "Book Appointment";
+      document.getElementById('itemSelectLabel').textContent = ui.select_label || "Select Services:";
+      document.getElementById('dateTimeLabel').textContent = ui.datetime_label || "Date & Time*:";
+      document.getElementById('addressLabel').textContent = ui.address_label || "Address*:";
+      document.getElementById('whatsappBtn').textContent = ui.submit_button || "✅ WhatsApp Par Confirm Karein";
+      document.getElementById('footerText').textContent = CONFIG.footer_note || `© ${new Date().getFullYear()} ${CONFIG.brand_name}`;
+
+      // Optional DateTime or Address toggle
+      if (CONFIG.features && CONFIG.features.require_datetime === false) {
+        document.getElementById('dateTimeGroup').style.display = 'none';
+      }
+      if (CONFIG.features && CONFIG.features.require_address === false) {
+        document.getElementById('addressGroup').style.display = 'none';
+      }
+
+      // Special Offer Banner
+      if (CONFIG.special_offer && CONFIG.special_offer.enabled) {
+        document.getElementById('offerSection').style.display = 'block';
+        document.getElementById('offerBonus').textContent = CONFIG.special_offer.free_bonus || "";
+        document.getElementById('offerBonus').style.display = CONFIG.special_offer.free_bonus ? 'inline-block' : 'none';
+        document.getElementById('offerTitle').textContent = CONFIG.special_offer.title || "";
+        document.getElementById('offerDetails').textContent = CONFIG.special_offer.details || "";
+        document.getElementById('offerValid').textContent = CONFIG.special_offer.valid_till || "";
+      }
+
+      // UPI & Advance Rule Setup
+      document.getElementById('upiIdText').textContent = CONFIG.upi_id || "";
+      const adv = CONFIG.advance_payment_rule || { enabled: false };
+      if (adv.enabled) {
+        selectedPercent = adv.default_percent || 30;
+        document.getElementById('advHeader').textContent = adv.header_text || "⚠️ Advance Payment Compulsory";
+        document.getElementById('advRuleNote').textContent = adv.note_hi || "";
+        const options = adv.percent_options || [30, 40, 50];
+        const pillsBox = document.getElementById('percentPillsContainer');
+        pillsBox.innerHTML = options.map(pct => 
+          `<button type="button" class="pill-btn ${pct === selectedPercent ? 'selected' : ''}" onclick="setAdvancePercent(${pct}, this)">${pct}% Advance</button>`
+        ).join('');
+      }
+
+      // Render Rate List & Selection Checkboxes
+      const rateContainer = document.getElementById('rateListContainer');
+      const chkContainer = document.getElementById('serviceCheckboxes');
+      rateContainer.innerHTML = "";
+      chkContainer.innerHTML = "";
+
+      (CONFIG.items || []).forEach((item, idx) => {
+        rateContainer.innerHTML += `
+          <div class="service-item">
+            <div class="service-name">${item.name}${item.tag ? `<span class="service-tag">${item.tag}</span>` : ''}</div>
+            <div class="service-price">${item.price}</div>
+          </div>`;
+
+        chkContainer.innerHTML += `
+          <label class="chk-row">
+            <span class="chk-left">
+              <input type="checkbox" class="srv-chk" data-index="${idx}" onchange="recalculate()" />
+              ${item.name}
+            </span>
+            <strong class="chk-price">${item.price}</strong>
+          </label>`;
+      });
+
+      // Render Gallery
+      if (CONFIG.gallery && CONFIG.gallery.enabled) {
+        document.getElementById('gallerySection').style.display = 'block';
+        document.getElementById('galleryHeading').textContent = CONFIG.gallery.heading || "📸 Gallery";
+        const grid = document.getElementById('galleryGrid');
+        grid.innerHTML = (CONFIG.gallery.items || []).map(g => 
+          g.image_url 
+            ? `<div class="gallery-card"><img src="${g.image_url}" alt="${g.caption}" /><div class="g-cap">${g.caption}</div></div>`
+            : `<div class="gallery-placeholder">${g.caption}</div>`
+        ).join('');
+      }
+    }
+
+    function setAdvancePercent(pct, btn) {
+      selectedPercent = pct;
+      document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      recalculate();
+    }
+
+    function recalculate() {
+      const checked = document.querySelectorAll('.srv-chk:checked');
+      currentTotal = 0;
+      checked.forEach(cb => {
+        const item = CONFIG.items[cb.dataset.index];
+        currentTotal += Number(item.min_price || 0);
+      });
+
+      document.getElementById('totalAmountDisplay').textContent = "₹" + currentTotal.toLocaleString('en-IN');
+
+      const adv = CONFIG.advance_payment_rule || { enabled: false, threshold_amount: 1000 };
+      const advBox = document.getElementById('advanceBox');
+
+      if (adv.enabled && currentTotal >= adv.threshold_amount) {
+        advBox.classList.add('active');
+        currentAdvance = Math.round((currentTotal * selectedPercent) / 100);
+        document.getElementById('advancePayableText').textContent = `₹${currentAdvance.toLocaleString('en-IN')} (${selectedPercent}%)`;
+
+        const upiUrl = `upi://pay?pa=${encodeURIComponent(CONFIG.upi_id)}&pn=${encodeURIComponent(CONFIG.upi_payee_name || CONFIG.brand_name)}&am=${currentAdvance}&cu=INR&tn=${encodeURIComponent('Booking Advance')}`;
+        document.getElementById('upiDeepLink').href = upiUrl;
+        document.getElementById('upiQrImage').src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiUrl)}`;
+      } else {
+        advBox.classList.remove('active');
+        currentAdvance = 0;
+      }
+      validateForm();
+    }
+
+    function validateForm() {
+      const checkedCount = document.querySelectorAll('.srv-chk:checked').length;
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      
+      const reqDt = !(CONFIG.features && CONFIG.features.require_datetime === false);
+      const reqAddr = !(CONFIG.features && CONFIG.features.require_address === false);
+      const dt = reqDt ? document.getElementById('custDateTime').value.trim() : "NA";
+      const addr = reqAddr ? document.getElementById('custAddress').value.trim() : "NA";
+
+      const adv = CONFIG.advance_payment_rule || { enabled: false, threshold_amount: 1000 };
+      let advanceValid = true;
+      if (adv.enabled && currentTotal >= adv.threshold_amount) {
+        const utr = document.getElementById('utrInput').value.trim();
+        const confirmed = document.getElementById('paidConfirmChk').checked;
+        advanceValid = (utr.length >= 6 && confirmed);
+      }
+
+      const isReady = checkedCount > 0 && name && phone.length >= 10 && dt && addr && advanceValid;
+      document.getElementById('whatsappBtn').disabled = !isReady;
+    }
+
+    function sendToWhatsApp() {
+      const selectedItems = [];
+      document.querySelectorAll('.srv-chk:checked').forEach(cb => {
+        const item = CONFIG.items[cb.dataset.index];
+        selectedItems.push(`• ${item.name} (${item.price})`);
+      });
+
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const reqDt = !(CONFIG.features && CONFIG.features.require_datetime === false);
+      const reqAddr = !(CONFIG.features && CONFIG.features.require_address === false);
+      const dt = reqDt ? document.getElementById('custDateTime').value.replace('T', ' ') : "";
+      const addr = reqAddr ? document.getElementById('custAddress').value.trim() : "";
+
+      const adv = CONFIG.advance_payment_rule || { enabled: false, threshold_amount: 1000 };
+      let paymentLine = "Payment: Pay on delivery / service";
+      if (adv.enabled && currentTotal >= adv.threshold_amount) {
+        const utr = document.getElementById('utrInput').value.trim();
+        paymentLine = `✅ *Advance Paid (${selectedPercent}%):* ₹${currentAdvance}\n🧾 *UTR / Ref No:* ${utr}\n💰 *Balance Due:* ₹${currentTotal - currentAdvance}`;
+      }
+
+      const msg = `*New Inquiry - ${CONFIG.brand_name}*\n\n` +
+        `👤 *Name:* ${name}\n` +
+        `📞 *Phone:* ${phone}\n` +
+        (dt ? `📅 *Date & Time:* ${dt}\n` : "") +
+        (addr ? `📍 *Address:* ${addr}\n` : "") +
+        `\n📋 *Selected:*\n${selectedItems.join('\n')}\n\n` +
+        `💵 *Total:* ₹${currentTotal}\n` +
+        `${paymentLine}`;
+
+      window.open(`https://wa.me/${CONFIG.whatsapp_number}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    initSite();
+  </script>
+</body>
+</html>
