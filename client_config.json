@@ -1,12 +1,14 @@
 {
   "brand_name": "Anamika Yadav Beauty at Home",
-  "tagline": "Ghar baithe parlour service",
+  "tagline": "Ghar Baithe Professional Parlour & Bridal Service",
   "whatsapp_number": "916393588971",
   "service_areas": "Akbarpur, Sahjadpur, Baskhari, Tanda ke aaspaas",
-  "upi_id": "6393588971@upi",
+  "working_hours": "10:00 AM – 8:00 PM (All Days)",
+  "upi_id": "9161967059-2@ibl",
   "upi_payee_name": "Anamika Yadav",
+  "hero_image": "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=900&q=80",
   "ui_labels": {
-    "rate_heading": "💄 Service & Rate List",
+    "rate_heading": "💄 Popular Services & Packages",
     "booking_heading": "📅 Ghar Baithe Appointment Book Karein",
     "select_label": "1. Apni Services Chunein (Multiple select kar sakte hain):",
     "datetime_label": "4. Service Date & Time*:",
@@ -32,25 +34,101 @@
     "details": "Dulhan Makeup + Manicure + Pedicure + Facial (Face Massage ke saath)",
     "valid_till": "Offer sirf December 2026 tak"
   },
+  "highlights": [
+    { "icon": "🏠", "title": "100% Home Service", "desc": "Parlour jaane ki zaroorat nahi, ghar par aaram se service paayein." },
+    { "icon": "✨", "title": "Branded Products", "desc": "Skin-safe aur original branded makeup & facial kits ka upyog." },
+    { "icon": "⏰", "title": "On-Time Slot", "desc": "Aapke chune hue samay par punctual aur hygienic service." }
+  ],
   "items": [
-    { "name": "Dulhan Package (Makeup + Manicure + Pedicure + Facial + FREE Threading & Bleach)", "price": "₹9,999", "min_price": 9999, "tag": "Offer till Dec 2026" },
-    { "name": "Party Makeup", "price": "₹1,000 - ₹1,500", "min_price": 1000, "tag": "Popular" },
-    { "name": "Facial", "price": "₹300 - ₹800", "min_price": 300, "tag": "" },
-    { "name": "Full Body Wax", "price": "₹700", "min_price": 700, "tag": "" },
-    { "name": "Hair Cutting", "price": "₹100 - ₹600", "min_price": 100, "tag": "" },
-    { "name": "Manicure + Pedicure", "price": "₹400", "min_price": 400, "tag": "" },
-    { "name": "Wax", "price": "₹400", "min_price": 400, "tag": "" },
-    { "name": "Face Wax", "price": "₹100", "min_price": 100, "tag": "" },
-    { "name": "Threading + Upper Lip", "price": "₹50", "min_price": 50, "tag": "" }
+    {
+      "name": "Dulhan Package (All-in-One Bridal)",
+      "desc": "Dulhan Makeup + Manicure + Pedicure + Facial (Face Massage) + FREE Threading & Bleach",
+      "price": "₹9,999",
+      "min_price": 9999,
+      "tag": "Offer till Dec 2026",
+      "image": "https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "name": "Party Makeup",
+      "desc": "HD Party Makeup, Hair Styling & Saree/Dupatta Draping",
+      "price": "₹1,000 - ₹1,500",
+      "min_price": 1000,
+      "tag": "Popular",
+      "image": "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "name": "Facial (Gold / Fruit / Glow)",
+      "desc": "Deep cleansing, scrub, steam aur relaxing face massage ke saath",
+      "price": "₹300 - ₹800",
+      "min_price": 300,
+      "tag": "",
+      "image": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "name": "Full Body Wax",
+      "desc": "Smooth, tan-free aur gentle full body waxing service",
+      "price": "₹700",
+      "min_price": 700,
+      "tag": "",
+      "image": "https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "name": "Hair Cutting & Styling",
+      "desc": "Layer, Step, U-Cut, Feather cut aur blow-dry styling",
+      "price": "₹100 - ₹600",
+      "min_price": 100,
+      "tag": "",
+      "image": "https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "name": "Manicure + Pedicure",
+      "desc": "Complete hand & foot spa, scrubbing, cuticle care aur nail polish",
+      "price": "₹400",
+      "min_price": 400,
+      "tag": "",
+      "image": "https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "name": "Normal Wax (Hands & Legs)",
+      "desc": "Hygienic waxing with soothing after-wax gel",
+      "price": "₹400",
+      "min_price": 400,
+      "tag": "",
+      "image": "https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "name": "Face Wax",
+      "desc": "Gentle facial hair removal for instant clean glow",
+      "price": "₹100",
+      "min_price": 100,
+      "tag": "",
+      "image": "https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "name": "Threading + Upper Lip",
+      "desc": "Clean eyebrow shaping aur upper lip threading",
+      "price": "₹50",
+      "min_price": 50,
+      "tag": "",
+      "image": "https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=600&q=80"
+    }
   ],
   "gallery": {
     "enabled": true,
-    "heading": "📸 Bridal & Makeup Gallery",
+    "heading": "📸 Bridal & Makeover Gallery",
     "items": [
-      { "image_url": "", "caption": "✨ Bridal HD Makeup" },
-      { "image_url": "", "caption": "💄 Party Makeup Look" },
-      { "image_url": "", "caption": "🌸 Glow Facial & Care" },
-      { "image_url": "", "caption": "💅 Manicure & Pedicure" }
+      { "image_url": "https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=600&q=80", "caption": "✨ Bridal HD Makeup" },
+      { "image_url": "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=600&q=80", "caption": "💄 Party Makeup Look" },
+      { "image_url": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=600&q=80", "caption": "🌸 Glow Facial & Care" },
+      { "image_url": "https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=600&q=80", "caption": "💅 Manicure & Pedicure" }
+    ]
+  },
+  "reviews": {
+    "enabled": true,
+    "heading": "⭐ Happy Customers (Akbarpur & Tanda)",
+    "items": [
+      { "name": "Priya Verma (Akbarpur)", "rating": "⭐⭐⭐⭐⭐", "comment": "Dulhan makeup aur facial dono bahut hi natural aur long-lasting tha. Ghar par hi poora salon jaisa experience mila!" },
+      { "name": "Neha Singh (Tanda)", "rating": "⭐⭐⭐⭐⭐", "comment": "Party makeup ke liye book kiya tha, time par aayin aur kaam bahut neat aur hygienic hai." }
     ]
   },
   "footer_note": "Booking ke liye sampark karein: 6393588971 | Powered by AutoFlow Tech"

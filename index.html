@@ -8,25 +8,47 @@
 </head>
 <body>
   <div class="container">
-    <!-- Hero Section -->
+    <!-- Hero Banner with Cover Photo -->
     <header class="hero">
-      <h1 id="brandName"></h1>
-      <div class="tagline" id="brandTagline"></div>
-      <div class="area-badge" id="serviceAreas"></div>
+      <div class="hero-cover-wrap" id="heroCoverWrap" style="display:none;">
+        <img id="heroImage" src="" alt="Banner" class="hero-cover" />
+      </div>
+      <div class="hero-content">
+        <h1 id="brandName"></h1>
+        <div class="tagline" id="brandTagline"></div>
+        <div class="hero-badges">
+          <span class="area-badge" id="serviceAreas"></span>
+          <span class="area-badge" id="workingHours" style="display:none;"></span>
+        </div>
+        <div class="hero-actions">
+          <a href="#bookingSection" class="btn-primary">📅 Book Appointment</a>
+          <a id="topWhatsappBtn" href="#" target="_blank" class="btn-outline">💬 Direct WhatsApp</a>
+        </div>
+      </div>
     </header>
 
-    <!-- Dynamic Special Offer Banner (Auto-hides if enabled: false) -->
+    <!-- Trust / Highlights Cards -->
+    <section class="highlights-grid" id="highlightsGrid" style="display:none;"></section>
+
+    <!-- Dynamic Special Offer Banner -->
     <section class="offer-box" id="offerSection" style="display:none;">
       <div class="offer-bonus" id="offerBonus"></div>
       <h2 id="offerTitle"></h2>
       <p id="offerDetails"></p>
       <div class="offer-valid" id="offerValid"></div>
+      <button type="button" class="btn-offer" onclick="selectOfferPackage()">✨ Yeh Offer Select Karein</button>
     </section>
 
-    <!-- Dynamic Rate / Menu / Service List -->
+    <!-- Visual Service Cards Grid -->
     <section class="card" id="rateSection">
-      <h3 class="section-title" id="rateSectionHeading">Rate List</h3>
-      <div id="rateListContainer"></div>
+      <h3 class="section-title" id="rateSectionHeading">Services & Packages</h3>
+      <div class="service-cards-grid" id="rateListContainer"></div>
+    </section>
+
+    <!-- Dynamic Photo Gallery -->
+    <section class="card" id="gallerySection" style="display:none;">
+      <h3 class="section-title" id="galleryHeading">📸 Gallery</h3>
+      <div class="gallery-grid" id="galleryGrid"></div>
     </section>
 
     <!-- Universal Order / Booking Form -->
@@ -94,14 +116,17 @@
       </button>
     </section>
 
-    <!-- Dynamic Photo Gallery (Auto-hides if enabled: false) -->
-    <section class="card" id="gallerySection" style="display:none;">
-      <h3 class="section-title" id="galleryHeading">📸 Gallery</h3>
-      <div class="gallery-grid" id="galleryGrid"></div>
+    <!-- Customer Reviews -->
+    <section class="card" id="reviewsSection" style="display:none;">
+      <h3 class="section-title" id="reviewsHeading">⭐ Customer Reviews</h3>
+      <div class="reviews-grid" id="reviewsGrid"></div>
     </section>
 
     <footer class="footer" id="footerText"></footer>
   </div>
+
+  <!-- Floating WhatsApp Button -->
+  <a id="floatingWaBtn" href="#" target="_blank" class="floating-wa" title="Chat on WhatsApp">💬 WhatsApp</a>
 
   <script>
     let CONFIG = {};
@@ -110,14 +135,25 @@
     let currentAdvance = 0;
 
     async function initSite() {
-      const res = await fetch('./client_config.json');
-      CONFIG = await res.json();
+      try {
+        const res = await fetch('./client_config.json?v=' + Date.now());
+        if (res.ok) {
+          CONFIG = await res.json();
+        }
+      } catch (e) {
+        console.error("Config load error:", e);
+      }
 
       // Page & Brand Info
-      document.getElementById('pageTitle').textContent = CONFIG.brand_name;
-      document.getElementById('brandName').textContent = CONFIG.brand_name;
+      document.getElementById('pageTitle').textContent = CONFIG.brand_name || "Welcome";
+      document.getElementById('brandName').textContent = CONFIG.brand_name || "";
       document.getElementById('brandTagline').textContent = CONFIG.tagline || "";
-      
+
+      if (CONFIG.hero_image) {
+        document.getElementById('heroCoverWrap').style.display = "block";
+        document.getElementById('heroImage').src = CONFIG.hero_image;
+      }
+
       const areaEl = document.getElementById('serviceAreas');
       if (CONFIG.service_areas) {
         areaEl.textContent = "📍 " + CONFIG.service_areas;
@@ -125,7 +161,17 @@
         areaEl.style.display = "none";
       }
 
-      // Dynamic Labels (Changes per industry: Parlor / Sweet Shop / Clinic)
+      const hoursEl = document.getElementById('workingHours');
+      if (CONFIG.working_hours) {
+        hoursEl.style.display = "inline-block";
+        hoursEl.textContent = "⏰ " + CONFIG.working_hours;
+      }
+
+      const directWa = `https://wa.me/${CONFIG.whatsapp_number}?text=${encodeURIComponent('Hello ' + (CONFIG.brand_name || '') + ', mujhe details chahiye.')}`;
+      document.getElementById('topWhatsappBtn').href = directWa;
+      document.getElementById('floatingWaBtn').href = directWa;
+
+      // Dynamic Labels
       const ui = CONFIG.ui_labels || {};
       document.getElementById('rateSectionHeading').textContent = ui.rate_heading || "Service & Rate List";
       document.getElementById('bookingSectionHeading').textContent = ui.booking_heading || "Book Appointment";
@@ -135,12 +181,24 @@
       document.getElementById('whatsappBtn').textContent = ui.submit_button || "✅ WhatsApp Par Confirm Karein";
       document.getElementById('footerText').textContent = CONFIG.footer_note || `© ${new Date().getFullYear()} ${CONFIG.brand_name}`;
 
-      // Optional DateTime or Address toggle
       if (CONFIG.features && CONFIG.features.require_datetime === false) {
         document.getElementById('dateTimeGroup').style.display = 'none';
       }
       if (CONFIG.features && CONFIG.features.require_address === false) {
         document.getElementById('addressGroup').style.display = 'none';
+      }
+
+      // Highlights Cards
+      if (CONFIG.highlights && CONFIG.highlights.length > 0) {
+        const hGrid = document.getElementById('highlightsGrid');
+        hGrid.style.display = 'grid';
+        hGrid.innerHTML = CONFIG.highlights.map(h => `
+          <div class="highlight-card">
+            <div class="h-icon">${h.icon}</div>
+            <div class="h-title">${h.title}</div>
+            <div class="h-desc">${h.desc}</div>
+          </div>
+        `).join('');
       }
 
       // Special Offer Banner
@@ -162,28 +220,39 @@
         document.getElementById('advRuleNote').textContent = adv.note_hi || "";
         const options = adv.percent_options || [30, 40, 50];
         const pillsBox = document.getElementById('percentPillsContainer');
-        pillsBox.innerHTML = options.map(pct => 
+        pillsBox.innerHTML = options.map(pct =>
           `<button type="button" class="pill-btn ${pct === selectedPercent ? 'selected' : ''}" onclick="setAdvancePercent(${pct}, this)">${pct}% Advance</button>`
         ).join('');
       }
 
-      // Render Rate List & Selection Checkboxes
+      // Render Visual Service Cards & Booking Checkboxes
+      const itemsList = CONFIG.items || [];
       const rateContainer = document.getElementById('rateListContainer');
       const chkContainer = document.getElementById('serviceCheckboxes');
       rateContainer.innerHTML = "";
       chkContainer.innerHTML = "";
 
-      (CONFIG.items || []).forEach((item, idx) => {
+      itemsList.forEach((item, idx) => {
         rateContainer.innerHTML += `
-          <div class="service-item">
-            <div class="service-name">${item.name}${item.tag ? `<span class="service-tag">${item.tag}</span>` : ''}</div>
-            <div class="service-price">${item.price}</div>
+          <div class="srv-card">
+            ${item.image ? `<img src="${item.image}" alt="${item.name}" class="srv-card-img" />` : ''}
+            <div class="srv-card-body">
+              <div class="srv-card-top">
+                <div class="srv-card-title">${item.name}</div>
+                ${item.tag ? `<span class="service-tag">${item.tag}</span>` : ''}
+              </div>
+              ${item.desc ? `<p class="srv-card-desc">${item.desc}</p>` : ''}
+              <div class="srv-card-footer">
+                <span class="srv-card-price">${item.price}</span>
+                <button type="button" class="btn-card-book" onclick="quickSelectService(${idx})">+ Select</button>
+              </div>
+            </div>
           </div>`;
 
         chkContainer.innerHTML += `
           <label class="chk-row">
             <span class="chk-left">
-              <input type="checkbox" class="srv-chk" data-index="${idx}" onchange="recalculate()" />
+              <input type="checkbox" class="srv-chk" id="chk_${idx}" data-index="${idx}" onchange="recalculate()" />
               ${item.name}
             </span>
             <strong class="chk-price">${item.price}</strong>
@@ -195,12 +264,37 @@
         document.getElementById('gallerySection').style.display = 'block';
         document.getElementById('galleryHeading').textContent = CONFIG.gallery.heading || "📸 Gallery";
         const grid = document.getElementById('galleryGrid');
-        grid.innerHTML = (CONFIG.gallery.items || []).map(g => 
-          g.image_url 
+        grid.innerHTML = (CONFIG.gallery.items || []).map(g =>
+          g.image_url
             ? `<div class="gallery-card"><img src="${g.image_url}" alt="${g.caption}" /><div class="g-cap">${g.caption}</div></div>`
             : `<div class="gallery-placeholder">${g.caption}</div>`
         ).join('');
       }
+
+      // Render Reviews
+      if (CONFIG.reviews && CONFIG.reviews.enabled && CONFIG.reviews.items) {
+        document.getElementById('reviewsSection').style.display = 'block';
+        document.getElementById('reviewsHeading').textContent = CONFIG.reviews.heading || "⭐ Customer Reviews";
+        document.getElementById('reviewsGrid').innerHTML = CONFIG.reviews.items.map(r => `
+          <div class="review-card">
+            <div class="rev-top"><strong>${r.name}</strong><span>${r.rating}</span></div>
+            <p class="rev-text">"${r.comment}"</p>
+          </div>
+        `).join('');
+      }
+    }
+
+    function quickSelectService(idx) {
+      const cb = document.getElementById(`chk_${idx}`);
+      if (cb) {
+        cb.checked = true;
+        recalculate();
+        document.getElementById('bookingSection').scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function selectOfferPackage() {
+      quickSelectService(0);
     }
 
     function setAdvancePercent(pct, btn) {
@@ -211,10 +305,11 @@
     }
 
     function recalculate() {
+      const itemsList = CONFIG.items || [];
       const checked = document.querySelectorAll('.srv-chk:checked');
       currentTotal = 0;
       checked.forEach(cb => {
-        const item = CONFIG.items[cb.dataset.index];
+        const item = itemsList[cb.dataset.index];
         currentTotal += Number(item.min_price || 0);
       });
 
@@ -242,7 +337,7 @@
       const checkedCount = document.querySelectorAll('.srv-chk:checked').length;
       const name = document.getElementById('custName').value.trim();
       const phone = document.getElementById('custPhone').value.trim();
-      
+
       const reqDt = !(CONFIG.features && CONFIG.features.require_datetime === false);
       const reqAddr = !(CONFIG.features && CONFIG.features.require_address === false);
       const dt = reqDt ? document.getElementById('custDateTime').value.trim() : "NA";
@@ -261,9 +356,10 @@
     }
 
     function sendToWhatsApp() {
+      const itemsList = CONFIG.items || [];
       const selectedItems = [];
       document.querySelectorAll('.srv-chk:checked').forEach(cb => {
-        const item = CONFIG.items[cb.dataset.index];
+        const item = itemsList[cb.dataset.index];
         selectedItems.push(`• ${item.name} (${item.price})`);
       });
 
