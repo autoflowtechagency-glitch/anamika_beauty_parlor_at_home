@@ -1,88 +1,57 @@
 {
   "brand_name": "Anamika Yadav Beauty at Home",
   "tagline": "Ghar baithe parlour service",
-  "business_type": "Beauty Parlor & Home Salon",
   "whatsapp_number": "916393588971",
-  "contact_link": "https://wa.me/916393588971?text=Hello%20Anamika%20Yadav%20Beauty%20at%20Home%2C%20mujhe%20parlour%20service%20book%20karni%20hai.",
-  "contact_label": "Book on WhatsApp",
   "service_areas": "Akbarpur, Sahjadpur, Baskhari, Tanda ke aaspaas",
-  "working_hours": "10:00 AM – 8:00 PM (All Days)",
   "upi_id": "6393588971@upi",
   "upi_payee_name": "Anamika Yadav",
+  "ui_labels": {
+    "rate_heading": "💄 Service & Rate List",
+    "booking_heading": "📅 Ghar Baithe Appointment Book Karein",
+    "select_label": "1. Apni Services Chunein (Multiple select kar sakte hain):",
+    "datetime_label": "4. Service Date & Time*:",
+    "address_label": "5. Poora Address (Akbarpur / Sahjadpur / Baskhari / Tanda)*:",
+    "submit_button": "✅ WhatsApp Par Booking Confirm Karein"
+  },
+  "features": {
+    "require_datetime": true,
+    "require_address": true
+  },
   "advance_payment_rule": {
     "enabled": true,
     "threshold_amount": 1000,
-    "min_percent": 30,
-    "max_percent": 50,
     "default_percent": 30,
+    "percent_options": [30, 40, 50],
+    "header_text": "⚠️ Advance Payment Compulsory (30% - 50%)",
     "note_hi": "₹1,000 ya usse zyada ki booking par slot confirm karne ke liye 30% - 50% advance payment compulsory hai."
   },
   "special_offer": {
+    "enabled": true,
+    "free_bonus": "Saath me Threading aur Bleach FREE (Sirf Dulhan Package me)",
     "title": "Dulhan Package ₹9,999",
     "details": "Dulhan Makeup + Manicure + Pedicure + Facial (Face Massage ke saath)",
-    "free_bonus": "Saath me Threading aur Bleach FREE (Sirf Dulhan Package me)",
-    "valid_till": "December 2026 tak"
+    "valid_till": "Offer sirf December 2026 tak"
   },
-  "features": {
-    "service_price_list": true,
-    "photo_gallery": true,
-    "whatsapp_booking": true,
-    "upi_qr_payment": true
+  "items": [
+    { "name": "Dulhan Package (Makeup + Manicure + Pedicure + Facial + FREE Threading & Bleach)", "price": "₹9,999", "min_price": 9999, "tag": "Offer till Dec 2026" },
+    { "name": "Party Makeup", "price": "₹1,000 - ₹1,500", "min_price": 1000, "tag": "Popular" },
+    { "name": "Facial", "price": "₹300 - ₹800", "min_price": 300, "tag": "" },
+    { "name": "Full Body Wax", "price": "₹700", "min_price": 700, "tag": "" },
+    { "name": "Hair Cutting", "price": "₹100 - ₹600", "min_price": 100, "tag": "" },
+    { "name": "Manicure + Pedicure", "price": "₹400", "min_price": 400, "tag": "" },
+    { "name": "Wax", "price": "₹400", "min_price": 400, "tag": "" },
+    { "name": "Face Wax", "price": "₹100", "min_price": 100, "tag": "" },
+    { "name": "Threading + Upper Lip", "price": "₹50", "min_price": 50, "tag": "" }
+  ],
+  "gallery": {
+    "enabled": true,
+    "heading": "📸 Bridal & Makeup Gallery",
+    "items": [
+      { "image_url": "", "caption": "✨ Bridal HD Makeup" },
+      { "image_url": "", "caption": "💄 Party Makeup Look" },
+      { "image_url": "", "caption": "🌸 Glow Facial & Care" },
+      { "image_url": "", "caption": "💅 Manicure & Pedicure" }
+    ]
   },
-  "services": [
-    {
-      "name": "Dulhan Package (Makeup + Manicure + Pedicure + Facial with Massage + FREE Threading & Bleach)",
-      "price": "₹9,999",
-      "min_price": 9999,
-      "tag": "Offer till Dec 2026"
-    },
-    {
-      "name": "Party Makeup",
-      "price": "₹1,000 - ₹1,500",
-      "min_price": 1000,
-      "tag": "Popular"
-    },
-    {
-      "name": "Facial",
-      "price": "₹300 - ₹800",
-      "min_price": 300,
-      "tag": ""
-    },
-    {
-      "name": "Full Body Wax",
-      "price": "₹700",
-      "min_price": 700,
-      "tag": ""
-    },
-    {
-      "name": "Hair Cutting",
-      "price": "₹100 - ₹600",
-      "min_price": 100,
-      "tag": ""
-    },
-    {
-      "name": "Manicure + Pedicure",
-      "price": "₹400",
-      "min_price": 400,
-      "tag": ""
-    },
-    {
-      "name": "Wax",
-      "price": "₹400",
-      "min_price": 400,
-      "tag": ""
-    },
-    {
-      "name": "Face Wax",
-      "price": "₹100",
-      "min_price": 100,
-      "tag": ""
-    },
-    {
-      "name": "Threading + Upper Lip",
-      "price": "₹50",
-      "min_price": 50,
-      "tag": ""
-    }
-  ]
+  "footer_note": "Booking ke liye sampark karein: 6393588971 | Powered by AutoFlow Tech"
 }
