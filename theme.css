@@ -201,4 +201,32 @@ input:focus, textarea:focus { outline: none; border-color: var(--primary); }
   text-decoration: none; padding: 12px 18px; border-radius: 99px; font-weight: 700;
   box-shadow: 0 6px 20px rgba(0,0,0,0.2); z-index: 999; font-size: 0.95rem;
 }
-.footer { text-align: center; font-size: 0.82rem; color: var(--muted); margin-top: 12px; }
+/* Agency Lead Generation Footer Badge */
+.client-footer-note {
+  margin-bottom: 10px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.agency-badge-wrap {
+  margin-top: 8px;
+  text-align: center;
+}
+.agency-badge {
+  display: inline-block;
+  background: #ffffff;
+  color: #1e293b;
+  border: 1.5px solid #cbd5e1;
+  padding: 7px 14px;
+  border-radius: 99px;
+  font-size: 0.78rem;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.agency-badge strong {
+  color: var(--primary-dark);
+}
+.agency-badge:hover {
+  border-color: var(--primary);
+  transform: translateY(-1px);
+}
